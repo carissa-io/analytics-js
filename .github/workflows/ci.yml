@@ -1,0 +1,16 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  test:
+    # Pinned: ubuntu-latest is now 26.04; move back once the full matrix runs there.
+    runs-on: ubuntu-24.04
+    strategy: { matrix: { node: [18, 20, 22] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ matrix.node }}" }
+      - run: npm ci
+      - run: npm run build
+      - run: npm test

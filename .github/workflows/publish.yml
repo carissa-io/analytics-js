@@ -1,0 +1,48 @@
+name: Publish to npm
+# Every push to main runs the tests and publishes to npm. If the version in package.json is already on npm,
+# the patch version is bumped automatically (package.json + package-lock.json) and pushed back first,
+# so a forgotten bump costs nothing. To ship a minor/major, set the version yourself before merging.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # the auto-bump commit is pushed back to main
+  id-token: write   # npm provenance
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # Pinned to match ci.yml; move back to ubuntu-latest once the full matrix runs on 26.04.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, registry-url: "https://registry.npmjs.org" }
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+      - name: Auto-bump patch version if this one is already on npm
+        run: |
+          PACKAGE=$(node -p "require('./package.json').name")
+          BUMPED=""
+          while [ -n "$(npm view "${PACKAGE}@$(node -p "require('./package.json').version")" version 2>/dev/null)" ]; do
+            npm version patch --no-git-tag-version >/dev/null
+            BUMPED=$(node -p "require('./package.json').version")
+          done
+          if [ -n "$BUMPED" ]; then
+            echo "Version was already published: auto-bumped to ${BUMPED}."
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git commit -am "auto-bump version to ${BUMPED} [skip ci]"
+            git push
+          fi
+
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
