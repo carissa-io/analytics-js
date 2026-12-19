@@ -1,14 +1,26 @@
 {
   "name": "@carissa-io/analytics",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Cookie-less analytics for Carissa in a page: a gtag-style snippet and a tiny ES module. No cookies, no storage, no dependencies.",
   "type": "module",
   "license": "MIT",
   "author": "Carissa <hello@carissa.io>",
   "homepage": "https://carissa.io",
-  "repository": { "type": "git", "url": "git+https://github.com/carissa-io/analytics-js.git" },
-  "bugs": { "url": "https://github.com/carissa-io/analytics-js/issues" },
-  "keywords": ["analytics", "cookieless", "privacy", "carissa", "page-view", "gtag"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/carissa-io/analytics-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/carissa-io/analytics-js/issues"
+  },
+  "keywords": [
+    "analytics",
+    "cookieless",
+    "privacy",
+    "carissa",
+    "page-view",
+    "gtag"
+  ],
   "sideEffects": false,
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -16,12 +28,24 @@
   "unpkg": "./dist/carissa.min.js",
   "jsdelivr": "./dist/carissa.min.js",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "default": "./dist/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
     "./snippet": "./dist/carissa.min.js"
   },
-  "files": ["dist", "README.md", "LICENSE"],
-  "engines": { "node": ">=18" },
-  "publishConfig": { "access": "public" },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test test/*.test.js",
