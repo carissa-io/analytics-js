@@ -21,7 +21,7 @@
   },
   "files": ["dist", "README.md", "LICENSE"],
   "engines": { "node": ">=18" },
-  "publishConfig": { "access": "public", "provenance": true },
+  "publishConfig": { "access": "public" },
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test test/*.test.js",
